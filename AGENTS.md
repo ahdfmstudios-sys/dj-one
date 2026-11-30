@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project Architecture
+
+- **Dark-first mobile Home primitives.** Keep all visual tokens, ambient lighting, and orb animations in `src/styles.css` (`oklch` tokens + `@utility` rules), and keep Home UI split into reusable `DjOrb` and `BottomNav` components under `src/components/` so future screens reuse the same shell without duplicating styles.
