@@ -306,6 +306,15 @@
     0 0 28px -4px color-mix(in oklch, var(--orb-core) 52%, transparent);
 }
 
+@utility dj-panel {
+  background: var(--surface-glass);
+  border: 1px solid color-mix(in oklch, var(--orb-core) 22%, var(--border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--foreground) 8%, transparent),
+    0 18px 40px -24px color-mix(in oklch, var(--orb-core) 30%, transparent);
+  backdrop-filter: blur(18px);
+}
+
 @utility dj-nav-bar {
   background: color-mix(in oklch, var(--background) 74%, var(--card) 26%);
   border-top: 1px solid var(--border);
