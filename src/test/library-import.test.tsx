@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
@@ -88,6 +88,31 @@ describe("Library import", () => {
     fireEvent.click(screen.getByRole("button", { name: /clear all/i }));
 
     expect(screen.queryByText(/file[s]? selected/)).not.toBeInTheDocument();
+    expect(screen.getByText("Your library is empty")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["Home", "Good evening"],
+    ["Settings", "Settings"],
+  ])("keeps imported files after navigating through %s", async (destination, heading) => {
+    await renderLibrary();
+    pickFiles([audioFile("first.mp3"), audioFile("second.flac")]);
+
+    fireEvent.click(screen.getByRole("link", { name: destination }));
+    await screen.findByRole("heading", { name: heading });
+    fireEvent.click(screen.getByRole("link", { name: "Library" }));
+    await screen.findByRole("heading", { name: "Library" });
+
+    expect(screen.getByText("first.mp3")).toBeInTheDocument();
+    expect(screen.getByText("second.flac")).toBeInTheDocument();
+    expect(screen.getByText("2 files selected")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove second.flac" }));
+    expect(screen.getByText("first.mp3")).toBeInTheDocument();
+    expect(screen.queryByText("second.flac")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /clear all/i }));
+    await waitFor(() => expect(screen.queryByText("first.mp3")).not.toBeInTheDocument());
     expect(screen.getByText("Your library is empty")).toBeInTheDocument();
   });
 });

@@ -1,5 +1,6 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useRef, type ChangeEvent } from "react";
 import { Music, Plus, X } from "lucide-react";
+import { useMusicFiles } from "@/components/MusicFilesProvider";
 
 const ACCEPTED_EXTENSIONS = [".mp3", ".flac", ".wav", ".aac", ".m4a", ".ogg"] as const;
 const ACCEPT_ATTRIBUTE = ACCEPTED_EXTENSIONS.join(",");
@@ -19,7 +20,7 @@ function isAcceptedFile(name: string) {
 
 export function MusicImport() {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [files, setFiles] = useState<File[]>([]);
+  const { files, setFiles } = useMusicFiles();
 
   function handleSelection(event: ChangeEvent<HTMLInputElement>) {
     const picked = Array.from(event.target.files ?? []).filter((file) =>

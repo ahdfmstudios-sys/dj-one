@@ -33,3 +33,4 @@ use the editor.
 
 - **Dark-first mobile Home primitives.** Keep all visual tokens, ambient lighting, and orb animations in `src/styles.css` (`oklch` tokens + `@utility` rules), and keep Home UI split into reusable `DjOrb` and `BottomNav` components under `src/components/` so future screens reuse the same shell without duplicating styles.
 - **One mobile chrome per screen.** Every section screen renders through `AppShell` (ambient stage + brand header + `BottomNav`) and unbuilt sections through `PlaceholderScreen`, so a new section never duplicates the stage markup or the nav bar.
+- **Session music selection.** Keep selected browser File objects in a React provider above the root Outlet, not in a route or module-level store, so navigation preserves selections without sharing state across app instances or SSR requests.
