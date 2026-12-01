@@ -77,6 +77,9 @@
   --color-ambient-green: var(--ambient-green);
   --color-surface-glass: var(--surface-glass);
   --color-surface-glass-active: var(--surface-glass-active);
+  --color-glass-rim: var(--glass-rim);
+  --color-glass-specular: var(--glass-specular);
+  --color-warning: var(--warning);
   --font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -123,6 +126,9 @@
   --ambient-green: oklch(0.72 0.18 158);
   --surface-glass: oklch(0.14 0.01 248 / 60%);
   --surface-glass-active: oklch(0.20 0.02 185 / 66%);
+  --glass-rim: oklch(0.98 0.006 220 / 22%);
+  --glass-specular: oklch(0.98 0.01 180 / 30%);
+  --warning: oklch(0.80 0.15 78);
 }
 
 .dark {
@@ -307,12 +313,60 @@
 }
 
 @utility dj-panel {
-  background: var(--surface-glass);
-  border: 1px solid color-mix(in oklch, var(--orb-core) 22%, var(--border));
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklch, var(--surface-glass) 88%, var(--foreground) 7%) 0%,
+    color-mix(in oklch, var(--surface-glass) 96%, var(--background) 18%) 100%
+  );
+  border: 1px solid color-mix(in oklch, var(--glass-rim) 72%, var(--orb-core) 20%);
   box-shadow:
-    inset 0 1px 0 color-mix(in oklch, var(--foreground) 8%, transparent),
-    0 18px 40px -24px color-mix(in oklch, var(--orb-core) 30%, transparent);
-  backdrop-filter: blur(18px);
+    inset 0 1px 0 color-mix(in oklch, var(--glass-specular) 68%, transparent),
+    inset 0 -1px 0 color-mix(in oklch, var(--orb-deep) 14%, transparent),
+    0 18px 44px -22px color-mix(in oklch, var(--background) 85%, var(--orb-core) 15%);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+}
+
+@utility dj-liquid-capsule {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--surface-glass) 78%, var(--foreground) 10%) 0%,
+    color-mix(in oklch, var(--card) 74%, var(--background) 26%) 100%
+  );
+  border: 1px solid color-mix(in oklch, var(--glass-rim) 88%, var(--orb-core) 18%);
+  box-shadow:
+    inset 0 1px 1px color-mix(in oklch, var(--glass-specular) 85%, transparent),
+    inset 0 -1px 1px color-mix(in oklch, var(--orb-deep) 18%, transparent),
+    0 14px 36px -10px color-mix(in oklch, var(--background) 92%, transparent),
+    0 4px 20px -10px color-mix(in oklch, var(--orb-core) 28%, transparent);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+}
+
+@utility dj-liquid-pill {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--surface-glass-active) 84%, var(--foreground) 14%) 0%,
+    color-mix(in oklch, var(--surface-glass-active) 76%, var(--orb-core) 14%) 100%
+  );
+  border: 1px solid color-mix(in oklch, var(--glass-specular) 72%, var(--orb-bright) 34%);
+  box-shadow:
+    inset 0 1px 1px color-mix(in oklch, var(--foreground) 28%, transparent),
+    0 4px 16px -4px color-mix(in oklch, var(--orb-core) 42%, transparent);
+}
+
+@utility dj-status-pill {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--surface-glass) 82%, var(--foreground) 7%) 0%,
+    color-mix(in oklch, var(--card) 72%, transparent) 100%
+  );
+  border: 1px solid color-mix(in oklch, var(--glass-rim) 70%, var(--orb-core) 28%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--glass-specular) 58%, transparent),
+    0 8px 24px -14px color-mix(in oklch, var(--orb-core) 42%, transparent);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
 }
 
 @utility dj-nav-bar {
